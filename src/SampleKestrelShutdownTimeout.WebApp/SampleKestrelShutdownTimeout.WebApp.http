@@ -1,0 +1,6 @@
+﻿@SampleKestrelShutdownTimeout.WebApp_HostAddress = http://localhost:5102
+
+GET {{SampleKestrelShutdownTimeout.WebApp_HostAddress}}/info/
+Accept: application/json
+
+###

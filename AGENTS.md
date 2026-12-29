@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-kestrel-shutdown-timeout-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-kestrel-shutdown-timeout**.
 
 ## Read the README first
 
@@ -15,13 +15,13 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-kestrel-shutdown-timeout-sample`
-- Solution: `GHLearning.KestrelShutdownTimeoutSample.sln`
+- GitHub: `gordon-hung/sample-kestrel-shutdown-timeout`
+- Solution: `SampleKestrelShutdownTimeout.sln`
 - Target framework: .NET 11 (`net11.0`), defined in the project file.
-- Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
+- Root namespace: `SampleKestrelShutdownTimeout.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.KestrelShutdownTimeoutSample.WebApp/GHLearning.KestrelShutdownTimeoutSample.WebApp.csproj` (web)
-  - `tests/GHLearning.KestrelShutdownTimeoutSample.WebAppTests/GHLearning.KestrelShutdownTimeoutSample.WebAppTests.csproj` (tests)
+  - `src/SampleKestrelShutdownTimeout.WebApp/SampleKestrelShutdownTimeout.WebApp.csproj` (web)
+  - `tests/SampleKestrelShutdownTimeout.WebAppTests/SampleKestrelShutdownTimeout.WebAppTests.csproj` (tests)
 
 ## Build and test
 

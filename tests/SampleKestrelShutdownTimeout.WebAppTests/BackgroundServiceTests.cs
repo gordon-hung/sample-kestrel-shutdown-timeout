@@ -1,8 +1,8 @@
-using GHLearning.KestrelShutdownTimeoutSample.WebApp;
+using SampleKestrelShutdownTimeout.WebApp;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-namespace GHLearning.KestrelShutdownTimeoutSample.WebAppTests;
+namespace SampleKestrelShutdownTimeout.WebAppTests;
 
 /// <summary>
 /// Checks when the services enter their shutdown work. The 35 and 45 second waits themselves are not awaited.
