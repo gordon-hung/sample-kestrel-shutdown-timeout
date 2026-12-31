@@ -1,6 +1,6 @@
 # sample-kestrel-shutdown-timeout
 
-[![.NET](https://github.com/gordon-hung/sample-kestrel-shutdown-timeout/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-kestrel-shutdown-timeout/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-kestrel-shutdown-timeout) [![codecov](https://codecov.io/github/gordon-hung/sample-kestrel-shutdown-timeout/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-kestrel-shutdown-timeout)
+[![.NET](https://github.com/gordon-hung/sample-kestrel-shutdown-timeout/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-kestrel-shutdown-timeout/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-kestrel-shutdown-timeout) [![codecov](https://codecov.io/github/gordon-hung/sample-kestrel-shutdown-timeout/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-kestrel-shutdown-timeout) [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=gordon-hung_sample-kestrel-shutdown-timeout&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=gordon-hung_sample-kestrel-shutdown-timeout)
 
 **English** | [繁體中文](README.zh-TW.md)
 
