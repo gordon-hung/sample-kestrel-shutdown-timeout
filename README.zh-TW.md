@@ -12,7 +12,8 @@
 |---|---|
 | `Program.cs` | 主機設定；`UseShutdownTimeout` 保留為註解，逾時改由 `ASPNETCORE_SHUTDOWNTIMEOUTSECONDS` 決定 |
 | `LifetimeEventsHostedService.cs` | 記錄 `IHostApplicationLifetime` 事件 |
-| `TimeBackgroundService.cs` | 每秒記錄一次計數；開始關機時執行最後一個 **35 秒** 的工作 |
+| `ShutdownTaskBackgroundService.cs` | 下面兩個服務的基底類別：每秒記錄一次計數，開始關機時執行最後一個工作 |
+| `TimeBackgroundService.cs` | 開始關機時執行最後一個 **35 秒** 的工作 |
 | `TimeOutBackgroundService.cs` | 開始關機時執行最後一個 **45 秒** 的工作 |
 | `GlobalSettings.cs` | 共用的 `ShutdownTimeout` 旗標，通知背景服務已開始關機 |
 

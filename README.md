@@ -12,7 +12,8 @@ A small ASP.NET Core app that shows how the **host shutdown timeout** affects gr
 |---|---|
 | `Program.cs` | Host setup; `UseShutdownTimeout` is left commented out so the timeout comes from `ASPNETCORE_SHUTDOWNTIMEOUTSECONDS` |
 | `LifetimeEventsHostedService.cs` | Logs the `IHostApplicationLifetime` events |
-| `TimeBackgroundService.cs` | Logs a counter every second; when shutdown starts it runs a final **35-second** task |
+| `ShutdownTaskBackgroundService.cs` | Base class of the two services below: logs a counter every second, and runs a final task when shutdown starts |
+| `TimeBackgroundService.cs` | When shutdown starts it runs a final **35-second** task |
 | `TimeOutBackgroundService.cs` | When shutdown starts it runs a final **45-second** task |
 | `GlobalSettings.cs` | Shared `ShutdownTimeout` flag that tells the background services shutdown has started |
 

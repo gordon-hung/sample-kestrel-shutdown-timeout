@@ -52,6 +52,49 @@ public sealed class BackgroundServiceTests
 		Assert.False(sut.ExecuteTask!.IsCompleted);
 	}
 
+	[Fact]
+	public async Task Shutdown_Work_Runs_To_The_End()
+	{
+		using var sut = new ShortShutdownTask(_logger, TimeProvider.System, _settings);
+		_settings.ShutdownTimeout = true;
+
+		await sut.StartAsync(CancellationToken.None);
+		await sut.ExecuteTask!.WaitAsync(TimeSpan.FromSeconds(20));
+
+		Assert.Collection(
+			_logger.Entries,
+			x => Assert.Contains("Begin at 0 seconds", x.Message),
+			x => Assert.Contains("Finish at 0 seconds", x.Message));
+	}
+
+	[Fact]
+	public async Task Unexpected_Error_Is_Logged_And_Counting_Continues()
+	{
+		using var sut = new ShortShutdownTask(_logger, new FailingOnceTimeProvider(), _settings);
+
+		await sut.StartAsync(CancellationToken.None);
+		await WaitForLogAsync("Count:2 Message:This is being executed");
+		_settings.ShutdownTimeout = true;
+		await sut.ExecuteTask!.WaitAsync(TimeSpan.FromSeconds(20));
+
+		var error = Assert.Single(_logger.Entries, x => x.Level == LogLevel.Error);
+		Assert.Contains("Count:1 Message:No clock", error.Message);
+	}
+
+	/// <summary>
+	/// The same work as the real services without the long wait.
+	/// </summary>
+	private sealed class ShortShutdownTask(ILogger logger, TimeProvider timeProvider, GlobalSettings globalSettings)
+		: ShutdownTaskBackgroundService(logger, timeProvider, globalSettings, seconds: 0);
+
+	private sealed class FailingOnceTimeProvider : TimeProvider
+	{
+		private int _calls;
+
+		public override DateTimeOffset GetUtcNow()
+			=> Interlocked.Increment(ref _calls) == 1 ? throw new InvalidOperationException("No clock") : base.GetUtcNow();
+	}
+
 	private async Task WaitForLogAsync(string text)
 	{
 		using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
